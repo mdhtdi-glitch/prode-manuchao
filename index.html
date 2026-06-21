@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prode Manuchao Mundial 2026</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Mundial 2026</p>
+        <h1>Prode Manuchao</h1>
+      </div>
+      <button id="notifyBtn" class="icon-btn" title="Activar avisos">!</button>
+    </header>
+
+    <main>
+      <section class="controls">
+        <label>
+          Jugador
+          <select id="playerSelect"></select>
+        </label>
+        <label>
+          Vista
+          <select id="stageFilter"></select>
+        </label>
+      </section>
+
+      <nav class="tabs" aria-label="Secciones">
+        <button class="tab active" data-view="dashboard">Inicio</button>
+        <button class="tab" data-view="predictions">Pronosticos</button>
+        <button class="tab" data-view="standings">Tabla</button>
+        <button class="tab" data-view="matches">Partidos</button>
+        <button class="tab" data-view="admin">Admin</button>
+      </nav>
+
+      <section id="dashboard" class="view active"></section>
+      <section id="predictions" class="view"></section>
+      <section id="standings" class="view"></section>
+      <section id="matches" class="view"></section>
+      <section id="admin" class="view"></section>
+    </main>
+
+    <dialog id="matchDialog">
+      <div id="matchDetail"></div>
+      <form method="dialog">
+        <button>Cerrar</button>
+      </form>
+    </dialog>
+
+    <template id="emptyState">
+      <div class="empty">No hay datos para mostrar.</div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

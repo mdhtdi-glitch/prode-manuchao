@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: prode-manuchao
+    runtime: python
+    plan: starter
+    buildCommand: "true"
+    startCommand: "python3 server.py"
+    healthCheckPath: /
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PRODE_DB
+        value: /var/data/prode_manuchao.sqlite3
+    disk:
+      name: prode-data
+      mountPath: /var/data
+      sizeGB: 1
